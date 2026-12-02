@@ -9,7 +9,7 @@ description = "Simulate, analyse and control learning dynamics in games: bifurca
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Reggie C. Gustilo" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = ["numpy>=1.22"]
 keywords = ["game theory", "learning in games", "chaos", "bifurcation", "Lyapunov exponent",
             "multi-agent learning", "replicator dynamics", "control", "nonlinear dynamics"]
