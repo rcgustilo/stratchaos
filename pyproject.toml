@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "stratchaos"
+version = "0.1.0"
+description = "Simulate, analyse and control learning dynamics in games: bifurcations, Lyapunov exponents, and the ANIS stabilizer."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Reggie C. Gustilo" }]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22"]
+keywords = ["game theory", "learning in games", "chaos", "bifurcation", "Lyapunov exponent",
+            "multi-agent learning", "replicator dynamics", "control", "nonlinear dynamics"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Education",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.5"]
+dev = ["pytest", "matplotlib>=3.5"]
+
+[project.urls]
+Homepage = "https://github.com/rcgustilo/stratchaos"
+"Teaching app" = "https://github.com/rcgustilo/strategic-chaos-steps"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stratchaos"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

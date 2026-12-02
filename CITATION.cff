@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use stratchaos or the ANIS algorithm, please cite it as below."
+title: "stratchaos: simulating, analysing and controlling chaos in multi-agent learning dynamics"
+authors:
+  - family-names: Gustilo
+    given-names: Reggie C.
+    affiliation: De La Salle University, Manila, Philippines
+version: 0.1.0
+date-released: 2026-12-03
+license: MIT
+repository-code: "https://github.com/rcgustilo/stratchaos"
+keywords:
+  - learning in games
+  - chaos
+  - bifurcation
+  - Lyapunov exponent
+  - control of learning dynamics
+  - ANIS
