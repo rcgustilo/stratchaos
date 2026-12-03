@@ -184,9 +184,10 @@ class ANIS(_Controlled):
     """
 
     def __init__(self, dyn, window=40, update_every=10, ridge=1e-8, a0=0.3,
-                 use_lookahead=True, use_momentum=True, max_step=0.05, rank_tol=1e-6):
+                 use_lookahead=True, use_momentum=True, max_step=0.05, rank_tol=1e-6, freeze_tol=1e-10):
         super().__init__(dyn)
         self.rank_tol = float(rank_tol)
+        self.freeze_tol = float(freeze_tol)
         self.window, self.update_every, self.ridge = int(window), int(update_every), float(ridge)
         self.a, self.b, self.K = float(a0), 0.0, 0.0
         self.use_lookahead, self.use_momentum = use_lookahead, use_momentum
@@ -238,7 +239,7 @@ class ANIS(_Controlled):
         else:
             g1 = g0
         self.t += 1
-        if self.t % self.update_every == 0 and len(self.Z) >= max(6, self.base_chart.tangent_dim() + 2):
+        if np.linalg.norm(g0) > self.freeze_tol and self.t % self.update_every == 0 and len(self.Z) >= max(6, self.base_chart.tangent_dim() + 2):
             mus = self._estimate()
             if mus.size:
                 mus = mus[np.abs(mus) > 1e-4 * np.max(np.abs(mus))]
